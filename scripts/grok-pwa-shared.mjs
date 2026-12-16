@@ -7,6 +7,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export const DEFAULT_APP_NAME = "Grok App";
+export const APP_BRAND = {
+  name: "Bolwerk Psychologie",
+  short_name: "Bolwerk",
+  theme_color: "#041064",
+  background_color: "#041064",
+  description:
+    "Danielle Mieger-Prinse, GZ-psycholoog. Stress, burn-out en overbelasting. Online in heel Nederland.",
+};
 export const OG_SERVICE_URL_DEFAULT = "https://og.grok.me";
 export const OG_SITE_REL_PATH = "src/lib/og/site.json";
 
@@ -151,29 +159,51 @@ export function stripInstallParams(url) {
   return rest ? `${path}?${rest}` : path;
 }
 
+/** Brand name on the practice host; grok.me hosts keep their slug name. */
+export function resolveAppName(hostHeader) {
+  const fromHost = appNameFromHost(hostHeader);
+  return fromHost === DEFAULT_APP_NAME ? APP_BRAND.name : fromHost;
+}
+
 export function renderInstallPageHtml(template, { host, url } = {}) {
   return String(template)
-    .replaceAll("{{APP_NAME}}", escapeHtml(appNameFromHost(host)))
+    .replaceAll("{{APP_NAME}}", escapeHtml(resolveAppName(host)))
     .replaceAll("{{APP_URL}}", escapeHtml(stripInstallParams(url)));
 }
 
 export function renderWebManifest(hostHeader) {
-  const name = appNameFromHost(hostHeader);
+  const name = resolveAppName(hostHeader);
   return JSON.stringify(
     {
       name,
-      short_name: name,
+      short_name: APP_BRAND.short_name,
+      description: APP_BRAND.description,
       id: "/",
       start_url: "/",
       scope: "/",
       display: "standalone",
-      background_color: "#000000",
-      theme_color: "#000000",
+      orientation: "portrait",
+      background_color: APP_BRAND.background_color,
+      theme_color: APP_BRAND.theme_color,
+      lang: "nl",
       icons: [
         {
           src: "/__grok/icon-180.png",
           sizes: "180x180",
           type: "image/png",
+          purpose: "any",
+        },
+        {
+          src: "/icon-192.png",
+          sizes: "192x192",
+          type: "image/png",
+          purpose: "any",
+        },
+        {
+          src: "/icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "any",
         },
       ],
     },
@@ -182,21 +212,19 @@ export function renderWebManifest(hostHeader) {
   );
 }
 
-export function grokPwaHeadTags(appName = DEFAULT_APP_NAME) {
+export function grokPwaHeadTags(appName = APP_BRAND.name) {
   return [
-    // Standalone display comes from the manifest ("display": "standalone");
-    // the legacy *-web-app-capable metas it replaces are deliberately absent.
     ["manifest", '<link rel="manifest" href="/__grok/manifest.webmanifest">'],
     ["apple-touch-icon", '<link rel="apple-touch-icon" href="/__grok/icon-180.png">'],
     [
       "apple-mobile-web-app-title",
-      `<meta name="apple-mobile-web-app-title" content="${escapeHtml(appName)}">`,
+      `<meta name="apple-mobile-web-app-title" content="${escapeHtml(APP_BRAND.short_name)}">`,
     ],
     [
       "apple-mobile-web-app-status-bar-style",
-      '<meta name="apple-mobile-web-app-status-bar-style" content="black">',
+      '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
     ],
-    ["theme-color", '<meta name="theme-color" content="#000000">'],
+    ["theme-color", `<meta name="theme-color" content="${APP_BRAND.theme_color}">`],
   ];
 }
 

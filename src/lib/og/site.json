@@ -1,4 +1,8 @@
 {
   "title": "Bolwerk Psychologie",
+  "short_name": "Bolwerk",
+  "description": "Danielle Mieger-Prinse, GZ-psycholoog. Stress, burn-out en overbelasting. Online in heel Nederland.",
+  "theme_color": "#041064",
+  "background_color": "#041064",
   "card": "custom"
 }

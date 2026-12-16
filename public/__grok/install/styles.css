@@ -1,7 +1,8 @@
 :root {
-  --bg: #000000;
-  --title: #fcfcfc;
-  --white: #ffffff;
+  --bg: #041064;
+  --title: #f4f6fa;
+  --white: #f4f6fa;
+  --mint: #c6f6e8;
   --text-footnote: 0.9375rem; /* 15 — iOS Subhead */
   --text-body: 1.0625rem; /* 17 — iOS Body */
   --text-title: 1.25rem; /* 20 — iOS Title 3 */
@@ -279,6 +280,23 @@ html.device-desktop .content {
 html.device-desktop .content-desktop {
   display: flex;
   max-width: 420px;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: #c6f6e8;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.lead {
+  margin: 0 0 8px;
+  color: rgba(244, 246, 250, 0.78);
+  text-align: center;
+  text-wrap: balance;
 }
 
 .desktop-note {
