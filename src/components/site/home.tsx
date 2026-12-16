@@ -23,6 +23,7 @@ const SERVICES: {
   forWhom: string;
   body: string;
   points: string[];
+  photo?: { src: string; alt: string };
 }[] = [
   {
     id: "kompas",
@@ -36,6 +37,10 @@ const SERVICES: {
       "Respond — ander handelen als het ertoe doet",
       "Online of in de praktijk in Bergen op Zoom",
     ],
+    photo: {
+      src: "/media/kompas.jpg",
+      alt: "Danielle in gesprek op een terras, met koffie",
+    },
   },
   {
     id: "organisaties",
@@ -49,6 +54,10 @@ const SERVICES: {
       "Psychologische veiligheid",
       "Voor leidinggevenden, HR en teams",
     ],
+    photo: {
+      src: "/media/workshop.jpg",
+      alt: "Workshop burn-outpreventie, Danielle bij een flip-over",
+    },
   },
   {
     id: "werk",
@@ -62,6 +71,10 @@ const SERVICES: {
       "Herstel, functioneren en re-integratie",
       "Af te stemmen met werkgever of arbodienst",
     ],
+    photo: {
+      src: "/media/sessie.jpg",
+      alt: "Danielle in een begeleidingsgesprek",
+    },
   },
   {
     id: "therapie",
@@ -75,6 +88,10 @@ const SERVICES: {
       "Maandag, dinsdag en vrijdag",
       "Voor reguliere behandeling geldt een wachtlijst",
     ],
+    photo: {
+      src: "/media/praktijk.jpg",
+      alt: "Danielle in de praktijkruimte",
+    },
   },
 ];
 
@@ -359,13 +376,13 @@ export function Home() {
                                 <li key={point}>{point}</li>
                               ))}
                             </ul>
-                            {item.id === "organisaties" && (
+                            {item.photo && (
                               <img
                                 className="bw-org-photo"
-                                src="/media/organisatie.jpg"
-                                alt="Danielle in gesprek met een team op het terras"
-                                width={1800}
-                                height={1197}
+                                src={item.photo.src}
+                                alt={item.photo.alt}
+                                width={1600}
+                                height={1064}
                               />
                             )}
                           </span>
@@ -426,9 +443,58 @@ export function Home() {
         </section>
 
         <section className="bw-section" id="danielle">
+          <div className="bw-wrap bw-split">
+            <figure>
+              <div className="bw-frame">
+                <img
+                  src="/media/danielle-portret.jpg"
+                  alt="Danielle Mieger-Prinse, portret"
+                  width={931}
+                  height={1400}
+                />
+              </div>
+              <figcaption className="bw-caption">
+                Danielle Mieger-Prinse · GZ-psycholoog
+              </figcaption>
+            </figure>
+            <div>
+              <RuleLabel>Over Daniëlle</RuleLabel>
+              <h2>Nuchter, nieuwsgierig, en niet bang voor een kritische vraag.</h2>
+              <p className="bw-kicker" style={{ marginTop: "1rem" }}>
+                GZ-psycholoog, VGCt-supervisor en opleider
+              </p>
+              <div className="bw-prose">
+                <p>
+                  Ik ben Danielle Mieger. Mijn fascinatie voor psychologie begon al vroeg: ik wilde
+                  begrijpen waarom mensen doen wat ze doen, waarom we soms vastlopen en vooral wat
+                  er nodig is om daadwerkelijk iets te veranderen. Die nieuwsgierigheid bracht me
+                  naar de studie klinische psychologie aan Tilburg University. Inmiddels werk ik
+                  ruim twintig jaar in de geestelijke gezondheidszorg en begeleidde ik meer dan
+                  1.000 cliënten.
+                </p>
+                <p>
+                  In de jaren daarna werkte ik als psycholoog en manager, onder andere binnen HSK.
+                  Daar deed ik ervaring op als behandelaar én leidinggevende, en leerde ik de wereld
+                  van verantwoordelijkheid, werkdruk en presteren ook van een andere kant kennen. In
+                  2017 startte ik Bolwerk Psychologie. Ik wilde kleinschaliger werken, met meer
+                  ruimte voor persoonlijke aandacht, maatwerk en de vrijheid om te doen wat ik
+                  inhoudelijk belangrijk vind.
+                </p>
+                <p>
+                  Naast mijn werk als GZ-psycholoog ben ik VGCt-supervisor en opleider. Sinds 2024
+                  doe ik dat ook vanuit Bolwerk Opleidingen, waar ik psychologen opleid in
+                  cognitieve gedragstherapie. Zelfzorg en professionele draagkracht krijgen daar
+                  bewust aandacht. Goede psychologen opleiden betekent ook leren hoe je dit vak goed
+                  kunt blijven doen.
+                </p>
+              </div>
+              <p className="bw-aside">
+                Ik word opvallend gelukkig van kaarsen die écht recht in een kandelaar staan. En van
+                chocola. En chips trouwens ook. Mijn allergrootste trots is mijn kind.
+              </p>
+            </div>
+          </div>
           <div className="bw-wrap">
-            <RuleLabel>Over Daniëlle</RuleLabel>
-            <h2>Nuchter, nieuwsgierig, en niet bang voor een kritische vraag.</h2>
             <div className="bw-facts">
               <p>
                 <b>Tilburg</b>
@@ -447,23 +513,34 @@ export function Home() {
                 <span>Bolwerk Opleidingen</span>
               </p>
             </div>
-            <div className="bw-prose">
-              <p>
-                Ik ben Danielle Mieger-Prinse. Ruim twintig jaar in de geestelijke gezondheidszorg,
-                meer dan duizend mensen begeleid. Mijn fascinatie begon vroeg: waarom mensen doen
-                wat ze doen, waarom ze vastlopen, en wat er nodig is om iets daadwerkelijk te
-                veranderen.
-              </p>
-              <p>
-                Als voormalig manager ken ik de druk van verantwoordelijkheid van binnenuit. Naast
-                de praktijk ben ik VGCt-supervisor en opleider. Sinds 2024 doe ik dat ook vanuit
-                Bolwerk Opleidingen, waar zelfzorg en professionele draagkracht net zo meetellen als
-                vakinhoud.
-              </p>
+            <div className="bw-gallery" aria-label="Foto’s uit de praktijk">
+              <figure>
+                <img src="/media/danielle.jpg" alt="Danielle met een kop koffie op het terras" width={931} height={1400} />
+                <figcaption>Op het terras</figcaption>
+              </figure>
+              <figure>
+                <img src="/media/organisatie.jpg" alt="Danielle in gesprek met een team" width={1600} height={1064} />
+                <figcaption>Met een team</figcaption>
+              </figure>
+              <figure>
+                <img src="/media/workshop.jpg" alt="Workshop burn-outpreventie" width={1600} height={1064} />
+                <figcaption>Workshop</figcaption>
+              </figure>
+              <figure>
+                <img src="/media/executive.jpg" alt="Begeleiding voor leiders" width={1600} height={1064} />
+                <figcaption>Voor leiders</figcaption>
+              </figure>
+              <figure>
+                <img src="/media/zelfscan.jpg" alt="Zelfscan burn-out" width={1600} height={1064} />
+                <figcaption>Zelfscan</figcaption>
+              </figure>
+              <figure>
+                <img src="/media/danielle-close.jpg" alt="Portret van Danielle" width={800} height={1000} />
+                <figcaption>Portret</figcaption>
+              </figure>
             </div>
-            <p className="bw-aside">
-              Ik word opvallend gelukkig van kaarsen die écht recht in een kandelaar staan. En van
-              chocola. En chips trouwens ook. Mijn allergrootste trots is mijn kind.
+            <p className="bw-caption" style={{ marginTop: "0.8rem" }}>
+              Foto’s: Petri Vermunt · van de pagina’s van bolwerkpsychologie.nl
             </p>
           </div>
         </section>
